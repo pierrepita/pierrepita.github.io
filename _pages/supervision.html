@@ -5,7 +5,7 @@ permalink: /supervision/
 redirect_from:
 - /orientacao/
 author_profile: true
-supervision_checked_on: '2026-10-22'
+supervision_checked_on: '2026-12-17'
 supervision_categories:
 - key: undergraduate_research
   pt: Iniciação Científica
@@ -29,6 +29,12 @@ supervision_profiles:
   lattes_url: ''
   linkedin_url: ''
   initials: AS
+- id: beatriz-de-santana-da-cruz
+  name: Beatriz de Santana da Cruz
+  avatar: ''
+  lattes_url: ''
+  linkedin_url: ''
+  initials: BC
 - id: bruno-oliveira-sales
   name: Bruno Oliveira Sales
   avatar: /images/bruno-sales.png
@@ -74,6 +80,12 @@ supervision_profiles:
 - id: iago-pinto-do-espirito-santo
   name: Iago Pinto do Espirito Santo
   avatar: /images/iago-santo.png
+  lattes_url: ''
+  linkedin_url: ''
+  initials: IS
+- id: isnan-ferreira-da-mota-santos
+  name: Isnan Ferreira da Mota Santos
+  avatar: ''
   lattes_url: ''
   linkedin_url: ''
   initials: IS
@@ -276,6 +288,22 @@ supervision_records:
   person_id: diego-quadros-dos-santos-dias
   id: diego-quadros-dos-santos-dias-final_projects
 - category: final_projects
+  person: Beatriz de Santana da Cruz
+  research_title: 'Modelos de Linguagem para identificação e imputação de logradouros a partir de variáveis complementares de endereço: Aprimorando a geocodificação de bases do SUS'
+  status: Concluído
+  institution: Universidade Federal da Bahia
+  role: Orientador
+  sources:
+  - label: SISDEF
+    url: https://sistema-de-defesas.app.ic.ufba.br/banca/196
+  source_title: 'Modelos de Linguagem para identificação e imputação de logradouros a partir de variáveis complementares de endereço: Aprimorando a geocodificação de bases do SUS'
+  level: Graduação
+  course: Sistemas de Informação
+  checked_on: '2026-12-17'
+  completion_year: 2026
+  person_id: beatriz-de-santana-da-cruz
+  id: beatriz-de-santana-da-cruz-final_projects
+- category: final_projects
   person: Bruno Oliveira Sales
   research_title: 'Agrupamento de dados mistos: uma investigação de estratégias para mineração de dados numéricos,
     categóricos e textuais'
@@ -311,6 +339,22 @@ supervision_records:
   completion_year: 2019
   person_id: flavio-santos-conterato
   id: flavio-santos-conterato-final_projects
+- category: final_projects
+  person: Isnan Ferreira da Mota Santos
+  research_title: 'Avaliando a precisão de métodos habilitados por redes neurais na vinculação de dados de notificação e mortalidade da Covid-19 em Salvador'
+  status: Concluído
+  institution: Universidade Federal da Bahia
+  role: Orientador
+  sources:
+  - label: SISDEF
+    url: https://sistema-de-defesas.app.ic.ufba.br/banca/197
+  source_title: 'Avaliando a precisão de métodos habilitados por redes neurais na vinculação de dados de notificação e mortalidade da Covid-19 em Salvador'
+  level: Graduação
+  course: Ciência da Computação
+  checked_on: '2026-12-17'
+  completion_year: 2026
+  person_id: isnan-ferreira-da-mota-santos
+  id: isnan-ferreira-da-mota-santos-final_projects
 - category: final_projects
   person: Jardel Lopes dos Santos
   research_title: 'Aprendizado de Máquina: Conceitos e Aplicação em Logística'
@@ -725,7 +769,7 @@ supervision_records:
     {% assign all_completed = supervision_records | where: 'status', 'Concluído' %}
     <tfoot><tr><th scope="row">Total</th><td class="number">{{ all_ongoing | size }}</td><td class="number">{{ all_completed | size }}</td><td class="number">{{ supervision_records | size }}</td></tr></tfoot>
   </table>
-  <p class="supervision-note"><span data-content-language="en" lang="en">Counts refer to supervision records, rather than distinct people. Last reviewed October 22, 2026. Research titles are preserved in their original language.</span><span data-content-language="pt" lang="pt-BR">As contagens correspondem a orientações, não a pessoas distintas. Última revisão em 22/10/2026. Os títulos das pesquisas são mantidos no idioma original.</span></p>
+  <p class="supervision-note"><span data-content-language="en" lang="en">Counts refer to supervision records, rather than distinct people. Last updated {{ page.supervision_checked_on | date: '%B %d, %Y' }}. Research titles are preserved in their original language.</span><span data-content-language="pt" lang="pt-BR">As contagens correspondem a orientações, não a pessoas distintas. Última atualização em {{ page.supervision_checked_on | date: '%d/%m/%Y' }}. Os títulos das pesquisas são mantidos no idioma original.</span></p>
   <p class="supervision-hint"><span data-content-language="en" lang="en">Select a category to view its records. Select the section heading again to collapse the list.</span><span data-content-language="pt" lang="pt-BR">Clique em uma categoria para ver os registros. Clique novamente no título da seção para recolher a lista.</span></p>
 
   {% for category in page.supervision_categories %}
@@ -736,6 +780,7 @@ supervision_records:
         <ul class="supervision-list">
           {% for record in category_records %}
             {% assign profile = page.supervision_profiles | where: 'id', record.person_id | first %}
+            {% assign defense = record.sources | where: 'label', 'SISDEF' | first %}
             {% assign avatar = profile.avatar | default: '' | strip %}
             {% assign lattes_url = profile.lattes_url | default: '' | strip %}
             {% assign linkedin_url = profile.linkedin_url | default: '' | strip %}
@@ -763,8 +808,8 @@ supervision_records:
                   {% if linkedin_url != '' %}<a href="{{ linkedin_url | escape_once }}">LinkedIn</a>{% endif %}
                 </p>
               {% endif %}
-              <p><strong><span data-content-language="en" lang="en">Research: </span><span data-content-language="pt" lang="pt-BR">Pesquisa: </span></strong>{% if record.research_title %}{{ record.research_title | escape }}{% else %}<span data-content-language="en" lang="en">To be defined</span><span data-content-language="pt" lang="pt-BR">A definir</span>{% endif %}</p>
-              <p class="supervision-item__meta">{{ record.institution | escape }}{% if record.level %} · {% if record.level == 'Graduação' %}<span data-content-language="en" lang="en">Undergraduate</span><span data-content-language="pt" lang="pt-BR">Graduação</span>{% else %}<span data-content-language="en" lang="en">Specialization</span><span data-content-language="pt" lang="pt-BR">Especialização</span>{% endif %}{% endif %}</p>
+              <p><strong><span data-content-language="en" lang="en">Research: </span><span data-content-language="pt" lang="pt-BR">Pesquisa: </span></strong>{% if record.research_title %}{% if defense %}<a href="{{ defense.url | escape_once }}">{{ record.research_title | escape }}</a>{% else %}{{ record.research_title | escape }}{% endif %}{% else %}<span data-content-language="en" lang="en">To be defined</span><span data-content-language="pt" lang="pt-BR">A definir</span>{% endif %}</p>
+              <p class="supervision-item__meta">{{ record.institution | escape }}{% if record.level %} · {% if record.level == 'Graduação' %}<span data-content-language="en" lang="en">Undergraduate</span><span data-content-language="pt" lang="pt-BR">Graduação</span>{% else %}<span data-content-language="en" lang="en">Specialization</span><span data-content-language="pt" lang="pt-BR">Especialização</span>{% endif %}{% endif %}{% if record.course %} · {{ record.course | escape }}{% endif %}{% if defense and record.completion_year %} · {{ record.completion_year }}{% endif %}</p>
             </li>
           {% endfor %}
         </ul>
